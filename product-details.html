@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="productTitle">تفاصيل المنتج - GulfMart</title>
+    <meta name="description" content="تفاصيل المنتج في GulfMart - أفضل الأسعار والجودة">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="location-currency">
+                    <select id="countrySelect" class="top-select">
+                        <option value="Saudi Arabia">🇸🇦 السعودية</option>
+                        <option value="UAE">🇦🇪 الإمارات</option>
+                    </select>
+                    <select id="currencySelect" class="top-select">
+                        <option value="SAR">ريال سعودي</option>
+                        <option value="AED">درهم إماراتي</option>
+                    </select>
+                </div>
+                <div class="language-toggle">
+                    <button id="languageToggle" class="lang-btn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>GulfMart</span>
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="البحث عن المنتجات..." class="search-input">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Admin Link -->
+                <div class="admin-link">
+                    <a href="admin.html" class="admin-btn">لوحة الإدارة</a>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories" id="categories">
+                <a href="index.html" class="category-btn">
+                    <span class="category-icon">🛍️</span>
+                    <span>جميع المنتجات</span>
+                </a>
+                <a href="electronics.html" class="category-btn">
+                    <span class="category-icon">📱</span>
+                    <span>الإلكترونيات</span>
+                </a>
+                <a href="fashion.html" class="category-btn">
+                    <span class="category-icon">👗</span>
+                    <span>الأزياء</span>
+                </a>
+                <a href="home-kitchen.html" class="category-btn">
+                    <span class="category-icon">🏠</span>
+                    <span>المنزل والمطبخ</span>
+                </a>
+                <a href="beauty.html" class="category-btn">
+                    <span class="category-icon">💄</span>
+                    <span>الجمال</span>
+                </a>
+                <a href="sports.html" class="category-btn">
+                    <span class="category-icon">⚽</span>
+                    <span>الرياضة</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-container">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <span>/</span>
+                <span id="categoryBreadcrumb">الفئة</span>
+                <span>/</span>
+                <span id="productBreadcrumb">المنتج</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-details-grid">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="" alt="صورة المنتج" class="main-img">
+                        <div class="delivery-badge">🚚 توصيل خلال 2–5 أيام</div>
+                        <div id="discountBadge" class="discount-badge" style="display: none;"></div>
+                        <div id="flashSaleBadge" class="flash-sale-badge" style="display: none;">🔥 Flash Sale</div>
+                        <div id="featuredBadge" class="featured-badge" style="display: none;">⭐ مميز</div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active" onclick="changeMainImage(0)">
+                            <img src="" alt="صورة 1">
+                        </div>
+                        <div class="thumbnail" onclick="changeMainImage(1)">
+                            <img src="" alt="صورة 2">
+                        </div>
+                        <div class="thumbnail" onclick="changeMainImage(2)">
+                            <img src="" alt="صورة 3">
+                        </div>
+                        <div class="thumbnail" onclick="changeMainImage(3)">
+                            <img src="" alt="صورة 4">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 id="productName" class="product-name">اسم المنتج</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-text">(4.5) - 127 تقييم</span>
+                    </div>
+
+                    <div class="product-price">
+                        <span id="currentPrice" class="current-price">299 SAR</span>
+                        <span id="originalPrice" class="original-price" style="display: none;">399 SAR</span>
+                        <span id="savingsAmount" class="savings" style="display: none;">وفر 100 SAR</span>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>المميزات الرئيسية:</h3>
+                        <ul id="productFeatures">
+                            <li>✅ جودة عالية ومضمونة</li>
+                            <li>✅ ضمان لمدة سنة كاملة</li>
+                            <li>✅ شحن مجاني للطلبات فوق 200 ريال</li>
+                            <li>✅ إمكانية الإرجاع خلال 30 يوم</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-actions">
+                        <a id="buyNowBtn" href="#" target="_blank" rel="noopener noreferrer" class="buy-now-btn">
+                            <span>اشترِ الآن</span>
+                            <span class="rocket-icon">🚀</span>
+                        </a>
+                        <button class="wishlist-btn" onclick="toggleWishlist()">
+                            <i class="far fa-heart"></i>
+                            <span>إضافة للمفضلة</span>
+                        </button>
+                    </div>
+
+                    <div class="shipping-info">
+                        <div class="shipping-item">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <strong>الشحن السريع</strong>
+                                <p>توصيل خلال 2-5 أيام عمل</p>
+                            </div>
+                        </div>
+                        <div class="shipping-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <strong>ضمان الجودة</strong>
+                                <p>منتجات أصلية 100%</p>
+                            </div>
+                        </div>
+                        <div class="shipping-item">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <strong>سهولة الإرجاع</strong>
+                                <p>إرجاع مجاني خلال 30 يوم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="showTab('description')">الوصف</button>
+                <button class="tab-btn" onclick="showTab('specifications')">المواصفات</button>
+                <button class="tab-btn" onclick="showTab('reviews')">التقييمات</button>
+                <button class="tab-btn" onclick="showTab('shipping')">الشحن والإرجاع</button>
+            </div>
+
+            <div class="tabs-content">
+                <!-- Description Tab -->
+                <div id="description" class="tab-content active">
+                    <h3>وصف المنتج</h3>
+                    <div id="productDescription">
+                        <p>وصف تفصيلي للمنتج سيتم تحميله هنا...</p>
+                    </div>
+                </div>
+
+                <!-- Specifications Tab -->
+                <div id="specifications" class="tab-content">
+                    <h3>المواصفات التقنية</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>العلامة التجارية</td>
+                            <td id="specBrand">-</td>
+                        </tr>
+                        <tr>
+                            <td>الموديل</td>
+                            <td id="specModel">-</td>
+                        </tr>
+                        <tr>
+                            <td>اللون</td>
+                            <td id="specColor">متعدد الألوان</td>
+                        </tr>
+                        <tr>
+                            <td>الأبعاد</td>
+                            <td id="specDimensions">-</td>
+                        </tr>
+                        <tr>
+                            <td>الوزن</td>
+                            <td id="specWeight">-</td>
+                        </tr>
+                        <tr>
+                            <td>بلد المنشأ</td>
+                            <td id="specOrigin">الصين</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="reviews" class="tab-content">
+                    <h3>تقييمات العملاء</h3>
+                    <div class="reviews-summary">
+                        <div class="rating-overview">
+                            <div class="overall-rating">
+                                <span class="rating-number">4.5</span>
+                                <div class="stars-large">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p>من أصل 127 تقييم</p>
+                            </div>
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5 نجوم</span>
+                                    <div class="bar"><div class="fill" style="width: 70%"></div></div>
+                                    <span>89</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4 نجوم</span>
+                                    <div class="bar"><div class="fill" style="width: 20%"></div></div>
+                                    <span>25</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3 نجوم</span>
+                                    <div class="bar"><div class="fill" style="width: 7%"></div></div>
+                                    <span>9</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2 نجوم</span>
+                                    <div class="bar"><div class="fill" style="width: 2%"></div></div>
+                                    <span>3</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1 نجمة</span>
+                                    <div class="bar"><div class="fill" style="width: 1%"></div></div>
+                                    <span>1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>أحمد محمد</strong>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <span class="review-date">منذ أسبوعين</span>
+                            </div>
+                            <p class="review-text">منتج ممتاز وجودة عالية. وصل في الوقت المحدد والتغليف كان ممتاز. أنصح بالشراء.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>فاطمة العلي</strong>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <span class="review-date">منذ شهر</span>
+                            </div>
+                            <p class="review-text">المنتج جيد لكن التوصيل تأخر قليلاً. بشكل عام راضية عن الشراء.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>خالد السعد</strong>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <span class="review-date">منذ شهرين</span>
+                            </div>
+                            <p class="review-text">ممتاز! يستحق السعر. سأشتري مرة أخرى بالتأكيد.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Tab -->
+                <div id="shipping" class="tab-content">
+                    <h3>معلومات الشحن والإرجاع</h3>
+                    <div class="shipping-details">
+                        <div class="shipping-section">
+                            <h4><i class="fas fa-truck"></i> الشحن</h4>
+                            <ul>
+                                <li>شحن مجاني للطلبات فوق 200 ريال سعودي</li>
+                                <li>التوصيل خلال 2-5 أيام عمل</li>
+                                <li>تتبع الشحنة متاح</li>
+                                <li>التوصيل لجميع مدن المملكة والإمارات</li>
+                            </ul>
+                        </div>
+                        <div class="shipping-section">
+                            <h4><i class="fas fa-undo"></i> سياسة الإرجاع</h4>
+                            <ul>
+                                <li>إمكانية الإرجاع خلال 30 يوم</li>
+                                <li>المنتج يجب أن يكون في حالته الأصلية</li>
+                                <li>إرجاع مجاني في حالة عيب المنتج</li>
+                                <li>استرداد كامل للمبلغ</li>
+                            </ul>
+                        </div>
+                        <div class="shipping-section">
+                            <h4><i class="fas fa-shield-alt"></i> الضمان</h4>
+                            <ul>
+                                <li>ضمان الجودة لمدة سنة</li>
+                                <li>دعم فني مجاني</li>
+                                <li>قطع غيار متوفرة</li>
+                                <li>خدمة عملاء 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">منتجات ذات صلة</h2>
+            <div class="products-grid" id="relatedProductsGrid">
+                <!-- Related products will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">GulfMart</h3>
+                    <p class="footer-description">
+                        وجهتك المفضلة للتسوق الإلكتروني في دول الخليج. نوفر لك أفضل المنتجات بأسعار منافسة وجودة عالية.
+                    </p>
+                    <div class="social-links">
+                        <span class="social-label">تابعنا:</span>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">الدعم</a></li>
+                        <li><a href="#">الشحن</a></li>
+                        <li><a href="#">الخصوصية</a></li>
+                        <li><a href="#">الشروط</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p>📧 support@gulfmart.com</p>
+                        <p>📱 +966 11 123 4567</p>
+                        <p>🇦🇪 +971 4 123 4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 GulfMart. جميع الحقوق محفوظة.</p>
+                <div class="payment-methods">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" class="payment-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="payment-logo">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="product-details.js"></script>
+</body>
+</html>

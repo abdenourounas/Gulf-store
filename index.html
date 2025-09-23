@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GulfMart - أفضل متجر إلكتروني في الخليج</title>
+    <meta name="description" content="GulfMart - وجهتك المفضلة للتسوق الإلكتروني في دول الخليج. أفضل العروض للسعودية والإمارات">
+    <meta name="keywords" content="تسوق إلكتروني, الخليج, السعودية, الإمارات, عروض, إلكترونيات, أزياء, جمال">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="location-currency">
+                    <select id="countrySelect" class="top-select">
+                        <option value="Saudi Arabia">🇸🇦 السعودية</option>
+                        <option value="UAE">🇦🇪 الإمارات</option>
+                    </select>
+                    <select id="currencySelect" class="top-select">
+                        <option value="SAR">ريال سعودي</option>
+                        <option value="AED">درهم إماراتي</option>
+                    </select>
+                </div>
+                <div class="language-toggle">
+                    <button id="languageToggle" class="lang-btn">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>GulfMart</span>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="البحث عن المنتجات..." class="search-input">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Admin Link -->
+                <div class="admin-link">
+                    <a href="admin.html" class="admin-btn">لوحة الإدارة</a>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories" id="categories">
+                <a href="index.html" class="category-btn active">
+                    <span class="category-icon">🛍️</span>
+                    <span>جميع المنتجات</span>
+                </a>
+                <a href="electronics.html" class="category-btn">
+                    <span class="category-icon">📱</span>
+                    <span>الإلكترونيات</span>
+                </a>
+                <a href="fashion.html" class="category-btn ">
+                    <span class="category-icon">👗</span>
+                    <span>الأزياء</span>
+                </a>
+                <a href="home-kitchen.html" class="category-btn">
+                    <span class="category-icon">🏠</span>
+                    <span>المنزل والمطبخ</span>
+                </a>
+                <a href="beauty.html" class="category-btn">
+                    <span class="category-icon">💄</span>
+                    <span>الجمال</span>
+                </a>
+                <a href="sports.html" class="category-btn">
+                    <span class="category-icon">⚽</span>
+                    <span>الرياضة</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+  <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">عروض حصرية</h1>
+                <p class="hero-subtitle">أفضل العروض للسوق الخليجي</p>
+                <button class="hero-btn">تسوق الآن</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sales Section -->
+    <section class="flash-sales" id="flashSalesSection" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🔥 عروض فلاش</h2>
+                <div class="countdown-timer" id="countdownTimer">
+                    <span class="timer-label">ينتهي في:</span>
+                    <div class="timer-display">
+                        <div class="timer-unit">
+                            <span id="hours">00</span>
+                            <label>ساعة</label>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-unit">
+                            <span id="minutes">00</span>
+                            <label>دقيقة</label>
+                        </div>
+                        <div class="timer-separator">:</div>
+                        <div class="timer-unit">
+                            <span id="seconds">00</span>
+                            <label>ثانية</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="products-grid" id="flashSalesGrid">
+                <!-- Flash sale products will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">منتجات مميزة</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h3 class="newsletter-title">اشترك في نشرتنا الإخبارية</h3>
+                <p class="newsletter-subtitle">احصل على أحدث العروض والمنتجات الجديدة مباشرة في بريدك الإلكتروني</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="البريد الإلكتروني" class="newsletter-input">
+                    <button class="newsletter-btn">اشترك</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">GulfMart</h3>
+                    <p class="footer-description">
+                        وجهتك المفضلة للتسوق الإلكتروني في دول الخليج. نوفر لك أفضل المنتجات بأسعار منافسة وجودة عالية.
+                    </p>
+                    <div class="social-links">
+                        <span class="social-label">تابعنا:</span>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">الدعم</a></li>
+                        <li><a href="#">الشحن</a></li>
+                        <li><a href="#">الخصوصية</a></li>
+                        <li><a href="#">الشروط</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p>📧 support@gulfmart.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 GulfMart. جميع الحقوق محفوظة.</p>
+                <div class="payment-methods">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" class="payment-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="payment-logo">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

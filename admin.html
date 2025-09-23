@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - GulfMart</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Login Form -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <div class="login-header">
+                <i class="fas fa-shopping-bag login-icon"></i>
+                <h1 class="login-title">GulfMart</h1>
+                <p class="login-subtitle">تسجيل دخول المدير</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+            
+           
+            
+            <div class="back-home">
+                <a href="index.html">← العودة إلى الرئيسية</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1 class="admin-title">لوحة الإدارة - GulfMart</h1>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <!-- Add Product Button -->
+            <div class="admin-actions">
+                <button class="add-product-btn" id="addProductBtn">
+                    <i class="fas fa-plus"></i>
+                    إضافة منتج جديد
+                </button>
+            </div>
+
+            <!-- Products Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>الصورة</th>
+                            <th>اسم المنتج</th>
+                            <th>الفئة</th>
+                            <th>السعر</th>
+                            <th>الخصم</th>
+                            <th>عرض فلاش</th>
+                            <th>مميز</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Form Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة منتج جديد</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="productForm" class="product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">اسم المنتج (English)</label>
+                        <input type="text" id="productName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productNameAr">اسم المنتج (العربية)</label>
+                        <input type="text" id="productNameAr" name="nameAr" required dir="rtl">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productDescription">الوصف (English)</label>
+                        <textarea id="productDescription" name="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescriptionAr">الوصف (العربية)</label>
+                        <textarea id="productDescriptionAr" name="descriptionAr" rows="3" required dir="rtl"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">السعر</label>
+                        <input type="number" id="productPrice" name="price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDiscount">الخصم (%)</label>
+                        <input type="number" id="productDiscount" name="discount" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">الفئة</label>
+                        <select id="productCategory" name="category" required>
+                            <option value="Electronics">الإلكترونيات</option>
+                            <option value="Fashion">الأزياء</option>
+                            <option value="Home & Kitchen">المنزل والمطبخ</option>
+                            <option value="Beauty">الجمال</option>
+                            <option value="Sports">الرياضة</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">صورة المنتج</label>
+                    <input type="file" id="productImage" name="image" accept="image/*" required>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="معاينة الصورة" style="max-width: 200px; max-height: 200px; object-fit: cover; border-radius: 8px; margin-top: 10px;">
+                        <button type="button" id="removeImage" class="remove-image-btn" style="display: block; margin-top: 5px; background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">إزالة الصورة</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productAffiliateLink">رابط الأفلييت</label>
+                    <input type="url" id="productAffiliateLink" name="affiliateLink" required placeholder="https://aliexpress.com/item/...">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productFlashSale" name="isFlashSale">
+                            <span class="checkmark"></span>
+                            عرض فلاش
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="productFeatured" name="isFeatured">
+                            <span class="checkmark"></span>
+                            منتج مميز
+                        </label>
+                    </div>
+                    <div class="form-group" id="flashSaleEndGroup" style="display: none;">
+                        <label for="productFlashSaleEnd">تاريخ انتهاء العرض</label>
+                        <input type="datetime-local" id="productFlashSaleEnd" name="flashSaleEnd">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i>
+                        حفظ
+                    </button>
+                    <button type="button" class="cancel-btn" id="cancelBtn">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
