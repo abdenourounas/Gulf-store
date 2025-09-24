@@ -11,11 +11,16 @@ const sampleProducts = [
         id: '1',
         name: 'Wireless Bluetooth Headphones',
         nameAr: 'سماعات بلوتوث لاسلكية',
-        description: 'Premium wireless headphones with active noise cancellation and 30-hour battery life',
+        description: 'Premium wireless headphones with noise cancellation',
         descriptionAr: 'سماعات لاسلكية فاخرة مع إلغاء الضوضاء النشط وبطارية تدوم 30 ساعة',
         price: 299,
         discount: 20,
         image: 'https://images.pexels.com/photos/3394659/pexels-photo-3394659.jpeg',
+        additionalImages: [
+            'https://images.pexels.com/photos/3394651/pexels-photo-3394651.jpeg?auto=compress&cs=tinysrgb&w=500',
+            'https://images.pexels.com/photos/3394652/pexels-photo-3394652.jpeg?auto=compress&cs=tinysrgb&w=500',
+            'https://images.pexels.com/photos/3394653/pexels-photo-3394653.jpeg?auto=compress&cs=tinysrgb&w=500'
+        ],
         affiliateLink: 'https://s.click.aliexpress.com/e/_DkMNLTL',
         category: 'Electronics',
         isFlashSale: true,
@@ -26,7 +31,7 @@ const sampleProducts = [
         id: '2',
         name: 'Smart Fitness Watch',
         nameAr: 'ساعة ذكية للرياضة',
-        description: 'Advanced fitness tracker with heart rate monitor, GPS, and 7-day battery',
+        description: 'Advanced fitness tracker with heart rate monitor and GPS',
         descriptionAr: 'متتبع لياقة متطور مع مراقب نبضات، GPS، وبطارية تدوم 7 أيام',
         price: 599,
         discount: 15,
@@ -40,7 +45,7 @@ const sampleProducts = [
         id: '3',
         name: 'Elegant Designer Dress',
         nameAr: 'فستان أنيق من تصميم مميز',
-        description: 'Elegant evening dress made from premium fabric, perfect for special occasions',
+        description: 'Elegant evening dress made from premium fabric',
         descriptionAr: 'فستان مسائي أنيق من قماش فاخر، مثالي للمناسبات الخاصة',
         price: 450,
         discount: 25,
@@ -55,7 +60,7 @@ const sampleProducts = [
         id: '4',
         name: 'Luxury Skincare Set',
         nameAr: 'مجموعة العناية بالبشرة الفاخرة',
-        description: 'Complete 5-step skincare routine with natural ingredients and anti-aging formula',
+        description: 'Complete skincare routine with natural ingredients',
         descriptionAr: 'روتين عناية كامل من 5 خطوات بمكونات طبيعية وتركيبة مضادة للشيخوخة',
         price: 199,
         discount: 30,
@@ -69,7 +74,7 @@ const sampleProducts = [
         id: '5',
         name: 'Modern Coffee Maker',
         nameAr: 'آلة صنع القهوة العصرية',
-        description: 'Professional coffee maker with programmable timer and thermal carafe',
+        description: 'Professional coffee maker with programmable timer',
         descriptionAr: 'آلة قهوة احترافية مع مؤقت قابل للبرمجة وإبريق حراري',
         price: 799,
         discount: 10,
@@ -83,7 +88,7 @@ const sampleProducts = [
         id: '6',
         name: 'Wireless Phone Charger',
         nameAr: 'شاحن هاتف لاسلكي',
-        description: 'Fast wireless charging pad compatible with all Qi-enabled devices',
+        description: 'Fast wireless charging pad for all devices',
         descriptionAr: 'قاعدة شحن لاسلكي سريع متوافقة مع جميع الأجهزة المدعومة',
         price: 89,
         discount: 35,
@@ -97,7 +102,7 @@ const sampleProducts = [
         id: '7',
         name: 'Premium Yoga Mat',
         nameAr: 'سجادة يوغا فاخرة',
-        description: 'Non-slip eco-friendly yoga mat with alignment lines and carrying strap',
+        description: 'Non-slip eco-friendly yoga mat with alignment lines',
         descriptionAr: 'سجادة يوغا صديقة للبيئة مع خطوط التوجيه وحزام حمل',
         price: 129,
         discount: 20,
@@ -111,7 +116,7 @@ const sampleProducts = [
         id: '8',
         name: 'LED Desk Lamp',
         nameAr: 'مصباح مكتب LED',
-        description: 'Adjustable LED desk lamp with USB charging port and touch control',
+        description: 'Adjustable LED desk lamp with USB charging port',
         descriptionAr: 'مصباح مكتب LED قابل للتعديل مع منفذ شحن USB وتحكم باللمس',
         price: 159,
         discount: 15,
@@ -368,16 +373,19 @@ function createProductCard(product) {
             ${product.isFeatured ? `<div class="featured-badge">⭐ ${currentLanguage === 'ar' ? 'مميز' : 'Featured'}</div>` : ''}
         </div>
         <div class="product-content">
-            <h3 class="product-title">${name}</h3>
+            <h3 class="product-title" onclick="goToProductDetails('${product.id}')" style="cursor: pointer;">${name}</h3>
             <p class="product-description">${description}</p>
             <div class="product-price">
                 <span class="current-price">${formatPrice(discountedPrice)}</span>
                 ${product.discount > 0 ? `<span class="original-price">${formatPrice(product.price)}</span>` : ''}
             </div>
-            <a href="${product.affiliateLink}" target="_blank" rel="noopener noreferrer" class="affiliate-buy-btn">
-                <span>اشترِ الآن</span>
-                <span class="rocket-icon">🚀</span>
-            </a>
+            <div class="product-actions">
+                <button onclick="goToProductDetails('${product.id}')" class="view-details-btn">عرض التفاصيل 👁️</button>
+                <a href="${product.affiliateLink}" target="_blank" rel="noopener noreferrer" class="buy-now-btn">
+                    <span>اشترِ الآن</span>
+                    <span class="rocket-icon">🚀</span>
+                </a>
+            </div>
         </div>
     `;
     
@@ -523,6 +531,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setupLazyLoading();
     optimizePerformance();
     handleErrors();
+    initSlider();
     
     // Add loading animation
     document.body.classList.add('loaded');
@@ -581,6 +590,9 @@ function showFeaturedProducts() {
 }
 
 // Slider Functions
+let currentSlideIndex = 0;
+let slideInterval;
+
 function initSlider() {
     // Auto-play slider
     slideInterval = setInterval(() => {
@@ -648,4 +660,4 @@ function currentSlide(slideIndex) {
     slideInterval = setInterval(() => {
         changeSlide(1);
     }, 5000);
-};
+}

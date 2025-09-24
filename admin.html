@@ -37,7 +37,11 @@
                 </button>
             </form>
             
-           
+            <div class="demo-credentials">
+                <p class="demo-title">بيانات تجريبية:</p>
+                <p>المستخدم: admin</p>
+                <p>كلمة المرور: gulf2025</p>
+            </div>
             
             <div class="back-home">
                 <a href="index.html">← العودة إلى الرئيسية</a>
@@ -150,6 +154,32 @@
                     <div class="image-preview" id="imagePreview" style="display: none;">
                         <img id="previewImg" src="" alt="معاينة الصورة" style="max-width: 200px; max-height: 200px; object-fit: cover; border-radius: 8px; margin-top: 10px;">
                         <button type="button" id="removeImage" class="remove-image-btn" style="display: block; margin-top: 5px; background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">إزالة الصورة</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>صور إضافية للمنتج (حتى 4 صور):</label>
+                    <div class="additional-images-container">
+                        <div class="additional-image-upload">
+                            <input type="file" id="additionalImage1" accept="image/*">
+                            <div id="additionalPreview1" class="image-preview"></div>
+                            <button type="button" onclick="removeAdditionalImage(1)" class="remove-image-btn" style="display: none;">إزالة</button>
+                        </div>
+                        <div class="additional-image-upload">
+                            <input type="file" id="additionalImage2" accept="image/*">
+                            <div id="additionalPreview2" class="image-preview"></div>
+                            <button type="button" onclick="removeAdditionalImage(2)" class="remove-image-btn" style="display: none;">إزالة</button>
+                        </div>
+                        <div class="additional-image-upload">
+                            <input type="file" id="additionalImage3" accept="image/*">
+                            <div id="additionalPreview3" class="image-preview"></div>
+                            <button type="button" onclick="removeAdditionalImage(3)" class="remove-image-btn" style="display: none;">إزالة</button>
+                        </div>
+                        <div class="additional-image-upload">
+                            <input type="file" id="additionalImage4" accept="image/*">
+                            <div id="additionalPreview4" class="image-preview"></div>
+                            <button type="button" onclick="removeAdditionalImage(4)" class="remove-image-btn" style="display: none;">إزالة</button>
+                        </div>
                     </div>
                 </div>
                 

@@ -226,6 +226,11 @@ function updateResultsCount(count) {
     }
 }
 
+// الانتقال لصفحة تفاصيل المنتج
+function goToProductDetails(productId) {
+    window.location.href = `product-details.html?id=${productId}`;
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Wait a bit for main script to load

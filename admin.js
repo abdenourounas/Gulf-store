@@ -224,6 +224,18 @@ function fillProductForm(product) {
         document.getElementById('productImage').required = false;
     }
     
+    // عرض الصور الإضافية
+    if (product.additionalImages) {
+        product.additionalImages.forEach((img, index) => {
+            if (index < 4) {
+                const preview = document.getElementById(`additionalPreview${index + 1}`);
+                const removeBtn = preview.nextElementSibling;
+                preview.innerHTML = `<img src="${img}" alt="معاينة الصورة ${index + 1}">`;
+                removeBtn.style.display = 'block';
+            }
+        });
+    }
+    
     document.getElementById('productAffiliateLink').value = product.affiliateLink;
     document.getElementById('productFlashSale').checked = product.isFlashSale;
     document.getElementById('productFeatured').checked = product.isFeatured || false;

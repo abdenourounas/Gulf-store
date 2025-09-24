@@ -214,65 +214,32 @@ body {
 }
 
 /* Hero Section */
-.hero-slider {
-    position: relative;
-    height: 500px;
-    overflow: hidden;
-    background: var(--color-warm-beige);
-}
-
-.slider-container {
-    position: relative;
-    height: 100%;
-}
-
-.slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
+.hero {
     background: linear-gradient(135deg, var(--color-desert-gold), var(--color-desert-dark));
-}
-
-.slide.active {
-    opacity: 1;
-}
-
-.slide-content {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 5rem 0;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
-}
-
-.slide-text {
-    flex: 1;
     color: white;
-    padding-right: 2rem;
+    padding: 5rem 0;
+    text-align: center;
 }
 
-.slide-title {
+.hero-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero-title {
     font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    line-height: 1.2;
 }
 
-.slide-subtitle {
+.hero-subtitle {
     font-size: 1.25rem;
     margin-bottom: 2rem;
     opacity: 0.9;
-    line-height: 1.4;
 }
 
-.slide-btn {
+.hero-btn {
     background: white;
     color: var(--color-desert-gold);
     border: none;
@@ -283,83 +250,6 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.slide-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-.slide-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.slide-image img {
-    max-width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-/* Slider Navigation */
-.slider-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    color: var(--color-desert-gold);
-    transition: all 0.3s ease;
-    z-index: 10;
-}
-
-.slider-nav:hover {
-    background: white;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.slider-nav.prev {
-    right: 20px;
-}
-
-.slider-nav.next {
-    left: 20px;
-}
-
-/* Slider Dots */
-.slider-dots {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: background 0.3s ease;
-}
-
-.dot.active,
-.dot:hover {
-    background: white;
 }
 
 /* Flash Sales Section */
@@ -1277,6 +1167,29 @@ body {
 }
 
 /* Image Upload Styles */
+.additional-images-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.additional-image-upload {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.additional-image-upload:hover {
+    border-color: #3498db;
+}
+
+.additional-image-upload input[type="file"] {
+    margin-bottom: 10px;
+}
+
 .image-preview {
     margin-top: 10px;
     text-align: center;
@@ -1704,6 +1617,55 @@ input[type="file"]:focus {
 }
 
 .product-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.view-details-btn {
+    flex: 1;
+    background: #3B82F6;
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.view-details-btn:hover {
+    background: #2563EB;
+    transform: translateY(-1px);
+}
+
+.buy-now-btn {
+    flex: 2;
+    background: linear-gradient(135deg, var(--color-desert-gold), var(--color-desert-dark));
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.buy-now-btn:hover {
+    background: linear-gradient(135deg, var(--color-desert-dark), #654321);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
     display: flex;
     gap: 1rem;
     margin-bottom: 2rem;

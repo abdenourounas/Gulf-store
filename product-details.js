@@ -318,6 +318,22 @@ function toggleWishlist() {
     }
 }
 
+// تحديث حالة المفضلة
+function updateWishlistStatus(productId) {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const heartBtn = document.querySelector('.wishlist-btn');
+    
+    if (heartBtn) {
+        if (wishlist.includes(productId)) {
+            heartBtn.innerHTML = '❤️ في المفضلة';
+            heartBtn.style.background = '#e74c3c';
+        } else {
+            heartBtn.innerHTML = '🤍 إضافة للمفضلة';
+            heartBtn.style.background = '#34495e';
+        }
+    }
+}
+
 // Load related products
 function loadRelatedProducts() {
     if (!currentProduct) return;
