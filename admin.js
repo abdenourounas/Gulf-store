@@ -255,28 +255,56 @@ function handleProductSubmit(e) {
     e.preventDefault();
     
     const form = e.target;
-    const imageFile = document.getElementById('productImage').files[0];
-    const existingImage = editingProductId ? products.find(p => p.id === editingProductId)?.image : null;
+    const mainImageFile = document.getElementById('productImage').files[0];
+    const existingProduct = editingProductId ? products.find(p => p.id === editingProductId) : null;
     
-    // Handle image upload
-    if (imageFile) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const imageDataUrl = e.target.result;
-            saveProductData(form, imageDataUrl);
-        };
-        reader.readAsDataURL(imageFile);
-    } else if (existingImage && editingProductId) {
-        // Use existing image for editing
-        saveProductData(form, existingImage);
-    } else {
-        alert('يرجى اختيار صورة للمنتج');
-        return;
+    // Create promises for all file reads
+    const filePromises = [];
+    
+    // Main image promise
+    const mainImagePromise = new Promise((resolve) => {
+        if (mainImageFile) {
+            const reader = new FileReader();
+            reader.onload = (event) => resolve(event.target.result);
+            reader.readAsDataURL(mainImageFile);
+        } else {
+            resolve(existingProduct ? existingProduct.image : null);
+        }
+    });
+    filePromises.push(mainImagePromise);
+
+    // Additional images promises
+    const additionalImagesPromises = [];
+    for (let i = 1; i <= 4; i++) {
+        const fileInput = document.getElementById(`additionalImage${i}`);
+        if (fileInput && fileInput.files[0]) {
+            const promise = new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (event) => resolve(event.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            });
+            additionalImagesPromises.push(promise);
+        } else if (existingProduct && existingProduct.additionalImages && existingProduct.additionalImages[i - 1]) {
+            // Keep existing image if no new one is uploaded
+            additionalImagesPromises.push(Promise.resolve(existingProduct.additionalImages[i - 1]));
+        }
     }
+
+    // Wait for all images to be processed
+    Promise.all([mainImagePromise, Promise.all(additionalImagesPromises)]).then(([mainImageDataUrl, additionalImagesDataUrls]) => {
+        if (!mainImageDataUrl) {
+            alert('يرجى اختيار صورة رئيسية للمنتج');
+            return;
+        }
+        saveProductData(form, mainImageDataUrl, additionalImagesDataUrls.filter(url => url)); // Filter out nulls
+    }).catch(error => {
+        console.error("Error reading image files:", error);
+        alert("حدث خطأ أثناء معالجة الصور.");
+    });
 }
 
 // Save product data
-function saveProductData(form, imageDataUrl) {
+function saveProductData(form, imageDataUrl, additionalImages) {
     const formData = new FormData(form);
     const productData = {
         name: formData.get('name'),
@@ -287,6 +315,7 @@ function saveProductData(form, imageDataUrl) {
         discount: parseInt(formData.get('discount')) || 0,
         category: formData.get('category'),
         image: imageDataUrl,
+        additionalImages: additionalImages,
         affiliateLink: formData.get('affiliateLink'),
         isFlashSale: formData.get('isFlashSale') === 'on',
         isFeatured: formData.get('isFeatured') === 'on',

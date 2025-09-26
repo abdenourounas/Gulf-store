@@ -66,9 +66,42 @@ function renderCategoryProducts(productList, category) {
     }
     
     productList.forEach(product => {
-        const productCard = createProductCard(product);
+        const productCard = window.createProductCard ? window.createProductCard(product) : createCategoryProductCard(product);
         container.appendChild(productCard);
     });
+}
+
+// Create product card for category pages
+function createCategoryProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card fade-in';
+    
+    const name = window.currentLanguage === 'ar' ? product.nameAr : product.name;
+    const description = window.currentLanguage === 'ar' ? product.descriptionAr : product.description;
+    const discountedPrice = window.calculateDiscountedPrice(product.price, product.discount);
+    
+    card.innerHTML = `
+        <div class="product-image" onclick="goToProductDetails('${product.id}')" style="cursor: pointer;">
+            <img src="${product.image}" alt="${name}" loading="lazy">
+            <div class="delivery-badge">🚚 توصيل خلال 2–5 أيام</div>
+            ${product.discount > 0 ? `<div class="discount-badge">-${product.discount}% خصم</div>` : ''}
+            ${product.isFlashSale ? `<div class="flash-sale-badge">🔥 Flash Sale</div>` : ''}
+            ${product.isFeatured ? `<div class="featured-badge">⭐ مميز</div>` : ''}
+        </div>
+        <div class="product-content">
+            <h3 class="product-title" onclick="goToProductDetails('${product.id}')" style="cursor: pointer;">${name}</h3>
+            <p class="product-description">${description}</p>
+            <div class="product-price">
+                <span class="current-price">${window.formatPrice(discountedPrice)}</span>
+                ${product.discount > 0 ? `<span class="original-price">${window.formatPrice(product.price)}</span>` : ''}
+            </div>
+            <div class="product-actions">
+                <button onclick="goToProductDetails('${product.id}')" class="view-details-btn">عرض التفاصيل 👁️</button>
+            </div>
+        </div>
+    `;
+    
+    return card;
 }
 
 // Get grid ID for category
