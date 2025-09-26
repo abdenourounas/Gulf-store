@@ -90,6 +90,7 @@ function initSlider() {
     startSlideShow();
 }
 
+
 function updateSlideUI() {
     const slides = document.querySelectorAll('.hero-slider .slide');
     const dots = document.querySelectorAll('.slider-dots .dot');
@@ -184,6 +185,134 @@ function toggleLanguage() {
     currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
     updateLanguageUI();
     renderProducts();
+}
+    // Mobile Menu Toggle
+    document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+        const categories = document.getElementById('categories');
+        categories.classList.toggle('show');
+    });
+// Smooth Scrolling for Internal Links
+function setupSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+// Lazy Loading for Images
+function setupLazyLoading() {
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.remove('lazy');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+    }
+}
+// Performance Optimization
+function optimizePerformance() {
+    // Debounce search input
+    let searchTimeout;
+    const searchInput = document.getElementById('searchInput');
+    
+    searchInput.addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            searchProducts(e.target.value);
+        }, 300);
+    });
+}
+
+// Error Handling
+function handleErrors() {
+    window.addEventListener('error', function(e) {
+        console.error('JavaScript Error:', e.error);
+        // You can implement error reporting here
+    });
+    
+    // Handle image loading errors
+    document.addEventListener('error', function(e) {
+        if (e.target.tagName === 'IMG') {
+            e.target.src = 'https://via.placeholder.com/300x200?text=Image+Not+Found';
+        }
+    }, true);
+}
+
+// Initialize Application when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    initApp();
+    setupNewsletter();
+    setupSmoothScrolling();
+    setupLazyLoading();
+    optimizePerformance();
+    handleErrors();
+    
+    // Add loading animation
+    document.body.classList.add('loaded');
+});
+
+// Service Worker Registration (for PWA capabilities)
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+                console.log('ServiceWorker registration successful');
+            })
+            .catch(function(err) {
+                console.log('ServiceWorker registration failed');
+            });
+    });
+}
+// Show all products function
+function showAllProducts() {
+    document.getElementById('allProductsSection').style.display = 'block';
+    document.querySelector('.featured-products').style.display = 'none';
+    renderProductsGrid(products, 'allProductsGrid');
+    
+    // Update section title based on language
+    const allProductsTitle = document.querySelector('#allProductsSection .section-title');
+    allProductsTitle.textContent = currentLanguage === 'ar' ? 'جميع المنتجات' : 'All Products';
+    
+    // Scroll to section
+    document.getElementById('allProductsSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Show featured products function
+function showFeaturedProducts() {
+    document.getElementById('allProductsSection').style.display = 'none';
+    document.querySelector('.featured-products').style.display = 'block';
+    renderProducts(); // This will show featured products
+    
+    // Scroll to section
+    document.querySelector('.featured-products').scrollIntoView({ behavior: 'smooth' });
+}
+// Load Products from localStorage or use sample data
+function loadProducts() {
+    const savedProducts = localStorage.getItem('products');
+    if (savedProducts) {
+        products = JSON.parse(savedProducts);
+    } else {
+        products = sampleProducts;
+        localStorage.setItem('products', JSON.stringify(products));
+    }
+    
+    flashSaleProducts = products.filter(p => p.isFlashSale);
 }
 
 function updateLanguageUI() {
@@ -286,12 +415,13 @@ function searchProducts(query) {
 
 function setupFlashSales() {
     if (flashSaleProducts.length === 0) return;
+    
     const firstFlashSale = flashSaleProducts[0];
     if (!firstFlashSale.flashSaleEnd) return;
     
     const endDate = new Date(firstFlashSale.flashSaleEnd);
     
-    const countdownInterval = setInterval(() => {
+    function updateCountdown() {
         const now = new Date().getTime();
         const distance = endDate.getTime() - now;
         
@@ -304,10 +434,28 @@ function setupFlashSales() {
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         } else {
-            clearInterval(countdownInterval);
+            // Flash sale ended
+            document.getElementById('hours').textContent = '00';
+            document.getElementById('minutes').textContent = '00';
+            document.getElementById('seconds').textContent = '00';
+            
+            // Remove flash sale status
+            flashSaleProducts.forEach(product => {
+                product.isFlashSale = false;
+                delete product.flashSaleEnd;
+            });
+            
+            // Update localStorage
+            localStorage.setItem('products', JSON.stringify(products));
+            
+            // Hide flash sales section
             document.getElementById('flashSalesSection').style.display = 'none';
         }
-    }, 1000);
+    }
+    
+    // Update countdown every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 }
 
 // ===================================
